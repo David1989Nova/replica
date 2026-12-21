@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NOVA LUX ORDO</title>
+    <meta
+      name="description"
+      content="Descripción breve de NOVA LUX ORDO para buscadores (150 caracteres aprox.)."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+    <!-- ================= ENCABEZADO ================= -->
+    <header class="header">
+      <div class="contenedor header__barra">
+        <button
+          class="icono-boton hamburguesa"
+          type="button"
+          aria-label="Abrir menú"
+          aria-controls="menu"
+          aria-expanded="false"
+          data-abrir-menu
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+
+        <!-- Logo: reemplaza el texto por <img src="img/logo.svg" alt="NOVA LUX ORDO" /> -->
+        <a class="header__logo" href="#">Nova Lux Ordo</a>
+
+        <div class="header__acciones">
+          <a class="icono-boton opcional" href="#" aria-label="Mi cuenta">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+            </svg>
+          </a>
+          <button class="icono-boton" type="button" aria-label="Buscar" data-abrir-buscador>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= MENÚ (se abre con el botón ☰) ================= -->
+    <nav class="menu" id="menu" aria-label="Menú principal" data-abierto="false">
+      <div class="contenedor menu__barra">
+        <span class="header__logo">Nova Lux Ordo</span>
+        <button class="icono-boton" type="button" aria-label="Cerrar menú" data-cerrar-menu>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="contenedor menu__columnas">
+        <div>
+          <h2>Nosotros</h2>
+          <ul>
+            <li><a href="#">Quiénes somos</a></li>
+            <li><a href="#">Misión y visión</a></li>
+            <li><a href="#">Equipo</a></li>
+            <li><a href="#">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Aprende</h2>
+          <ul>
+            <li><a href="#">Cursos</a></li>
+            <li><a href="#">Talleres</a></li>
+            <li><a href="#">Guías</a></li>
+            <li><a href="#">Recursos gratuitos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contenido</h2>
+          <ul>
+            <li><a href="#publicaciones">Publicaciones</a></li>
+            <li><a href="#">Podcast</a></li>
+            <li><a href="#">Eventos</a></li>
+            <li><a href="#">Comunidad</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Tienda</h2>
+          <ul>
+            <li><a href="#destacados">Destacados</a></li>
+            <li><a href="#">Servicios</a></li>
+            <li><a href="#">Tarjeta de regalo</a></li>
+            <li><a href="#membresia">Membresía</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main id="contenido">
+      <!-- ================= 1. PORTADA ================= -->
+      <!-- Para usar una foto: style="--hero-imagen: url('img/portada.jpg')" -->
+      <section class="hero">
+        <div class="contenedor">
+          <h1>Titular principal de bienvenida</h1>
+          <p>
+            Una o dos frases que expliquen qué es la organización y qué encontrará aquí el
+            visitante.
+          </p>
+          <a class="boton" href="#membresia">Quiero ser parte</a>
+        </div>
+      </section>
+
+      <!-- ================= 2. DESTACADOS (texto + carrusel) ================= -->
+      <section class="seccion" id="destacados">
+        <div class="contenedor destacados">
+          <div>
+            <h2 class="titulo"><em>Lo más</em> destacado</h2>
+            <p>Texto breve que presente los productos, servicios o programas principales.</p>
+            <a class="boton boton--contorno" href="#">Ver todo</a>
+          </div>
+
+          <div class="carrusel" data-carrusel>
+            <div class="carrusel__pista" tabindex="0" aria-label="Destacados">
+              <a class="tarjeta" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-1.svg" alt="" loading="lazy" width="800" height="800" />
+                  <span class="tarjeta__etiqueta">-20%</span>
+                </div>
+                <p class="tarjeta__tipo">Curso</p>
+                <h3 class="tarjeta__titulo">Nombre del curso</h3>
+                <p class="tarjeta__precio">$00</p>
+              </a>
+              <a class="tarjeta" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-2.svg" alt="" loading="lazy" width="800" height="800" />
+                </div>
+                <p class="tarjeta__tipo">Taller</p>
+                <h3 class="tarjeta__titulo">Nombre del taller</h3>
+                <p class="tarjeta__precio">$00</p>
+              </a>
+              <a class="tarjeta" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-3.svg" alt="" loading="lazy" width="800" height="800" />
+                </div>
+                <p class="tarjeta__tipo">Guía</p>
+                <h3 class="tarjeta__titulo">Nombre de la guía</h3>
+                <p class="tarjeta__precio">$00</p>
+              </a>
+              <a class="tarjeta" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-1.svg" alt="" loading="lazy" width="800" height="800" />
+                  <span class="tarjeta__etiqueta">Nuevo</span>
+                </div>
+                <p class="tarjeta__tipo">Libro digital</p>
+                <h3 class="tarjeta__titulo">Nombre del libro</h3>
+                <p class="tarjeta__precio">$00</p>
+              </a>
+              <a class="tarjeta" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-2.svg" alt="" loading="lazy" width="800" height="800" />
+                </div>
+                <p class="tarjeta__tipo">Sesión</p>
+                <h3 class="tarjeta__titulo">Nombre de la sesión</h3>
+                <p class="tarjeta__precio">$00</p>
+              </a>
+              <a class="tarjeta" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-3.svg" alt="" loading="lazy" width="800" height="800" />
+                </div>
+                <p class="tarjeta__tipo">Membresía</p>
+                <h3 class="tarjeta__titulo">Nombre del plan</h3>
+                <p class="tarjeta__precio">$00</p>
+              </a>
+            </div>
+            <div class="carrusel__flechas">
+              <button class="icono-boton" type="button" aria-label="Anterior" data-anterior>
+                ←
+              </button>
+              <button class="icono-boton" type="button" aria-label="Siguiente" data-siguiente>
+                →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3. DOS COLUMNAS (franja oscura) ================= -->
+      <section class="seccion seccion--oscura">
+        <div class="contenedor dos-columnas">
+          <div>
+            <h2 class="titulo"><em>Primer</em> servicio o herramienta</h2>
+            <p>Describe en dos o tres líneas lo que ofrece este primer bloque y por qué es útil.</p>
+            <a class="boton" href="#">Comenzar ahora</a>
+          </div>
+          <div>
+            <h2 class="titulo"><em>Segundo</em> servicio o herramienta</h2>
+            <p>
+              Describe en dos o tres líneas lo que ofrece este segundo bloque y por qué es útil.
+            </p>
+            <a class="boton boton--contorno" href="#">Saber más</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. LLAMADO A LA ACCIÓN ================= -->
+      <section class="seccion" id="membresia">
+        <div class="contenedor cta">
+          <h2 class="titulo"><em>Una pregunta</em> que conecte con tu visitante</h2>
+          <p>
+            Respuesta breve que invite a unirse, inscribirse o contactar. Explica el beneficio
+            principal en una frase.
+          </p>
+          <a class="boton" href="#">Quiero ser parte</a>
+        </div>
+      </section>
+
+      <!-- ================= 5. SEGUNDO LLAMADO (franja oscura, color alterno) ================= -->
+      <section class="seccion seccion--oscura alterna">
+        <div class="contenedor cta">
+          <h2 class="titulo"><em>Prepárate</em> para lo que viene</h2>
+          <p>
+            Espacio para promocionar un recurso, evento o guía concreta con fecha o tema del
+            momento.
+          </p>
+          <a class="boton" href="#">Obtener la guía</a>
+        </div>
+      </section>
+
+      <!-- ================= 6. BENEFICIOS ================= -->
+      <section class="seccion">
+        <div class="contenedor beneficios">
+          <div class="beneficios__imagen">
+            <img src="img/relleno-2.svg" alt="" loading="lazy" width="800" height="800" />
+          </div>
+          <div>
+            <h2 class="titulo"><em>Transforma</em> tu propuesta en acción</h2>
+            <p>
+              Párrafo que explique el valor de unirse a la organización o a su programa principal.
+            </p>
+            <p><strong>Qué encontrarás dentro:</strong></p>
+            <ul class="lista-check">
+              <li>Beneficio número uno</li>
+              <li>Beneficio número dos</li>
+              <li>Beneficio número tres</li>
+              <li>Beneficio número cuatro</li>
+            </ul>
+            <a class="boton" href="#">Únete ahora</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 7. ÚLTIMAS PUBLICACIONES (carrusel) ================= -->
+      <section class="seccion seccion--suave" id="publicaciones">
+        <div class="contenedor">
+          <div class="seccion__cabecera">
+            <h2 class="titulo"><em>Descubre</em> las últimas publicaciones</h2>
+            <a class="boton boton--contorno" href="#">Ver todas</a>
+          </div>
+          <div class="carrusel carrusel--4" data-carrusel>
+            <div class="carrusel__pista" tabindex="0" aria-label="Últimas publicaciones">
+              <a class="tarjeta tarjeta--articulo" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-2.svg" alt="" loading="lazy" width="800" height="800" />
+                </div>
+                <p class="tarjeta__tipo">Categoría</p>
+                <h3 class="tarjeta__titulo">Título de la publicación número 1</h3>
+              </a>
+              <a class="tarjeta tarjeta--articulo" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-3.svg" alt="" loading="lazy" width="800" height="800" />
+                </div>
+                <p class="tarjeta__tipo">Categoría</p>
+                <h3 class="tarjeta__titulo">Título de la publicación número 2</h3>
+              </a>
+              <a class="tarjeta tarjeta--articulo" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-1.svg" alt="" loading="lazy" width="800" height="800" />
+                </div>
+                <p class="tarjeta__tipo">Categoría</p>
+                <h3 class="tarjeta__titulo">Título de la publicación número 3</h3>
+              </a>
+              <a class="tarjeta tarjeta--articulo" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-2.svg" alt="" loading="lazy" width="800" height="800" />
+                </div>
+                <p class="tarjeta__tipo">Categoría</p>
+                <h3 class="tarjeta__titulo">Título de la publicación número 4</h3>
+              </a>
+              <a class="tarjeta tarjeta--articulo" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-3.svg" alt="" loading="lazy" width="800" height="800" />
+                </div>
+                <p class="tarjeta__tipo">Categoría</p>
+                <h3 class="tarjeta__titulo">Título de la publicación número 5</h3>
+              </a>
+              <a class="tarjeta tarjeta--articulo" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-1.svg" alt="" loading="lazy" width="800" height="800" />
+                </div>
+                <p class="tarjeta__tipo">Categoría</p>
+                <h3 class="tarjeta__titulo">Título de la publicación número 6</h3>
+              </a>
+              <a class="tarjeta tarjeta--articulo" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-2.svg" alt="" loading="lazy" width="800" height="800" />
+                </div>
+                <p class="tarjeta__tipo">Categoría</p>
+                <h3 class="tarjeta__titulo">Título de la publicación número 7</h3>
+              </a>
+              <a class="tarjeta tarjeta--articulo" href="#">
+                <div class="tarjeta__imagen">
+                  <img src="img/relleno-3.svg" alt="" loading="lazy" width="800" height="800" />
+                </div>
+                <p class="tarjeta__tipo">Categoría</p>
+                <h3 class="tarjeta__titulo">Título de la publicación número 8</h3>
+              </a>
+            </div>
+            <div class="carrusel__flechas">
+              <button class="icono-boton" type="button" aria-label="Anterior" data-anterior>
+                ←
+              </button>
+              <button class="icono-boton" type="button" aria-label="Siguiente" data-siguiente>
+                →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 8. BOLETÍN ================= -->
+      <section class="seccion">
+        <div class="contenedor boletin">
+          <div>
+            <h2 class="titulo"><em>Entérate</em> de todas las novedades</h2>
+            <p>Invita a suscribirse: qué recibirá la persona y con qué frecuencia.</p>
+          </div>
+          <!-- Conecta este formulario a tu servicio de correo (Mailchimp, Brevo, etc.) cambiando "action" -->
+          <form class="formulario" action="#" method="post" data-boletin>
+            <label class="solo-lectores" for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Nombre" required />
+            <label class="solo-lectores" for="correo">Correo electrónico</label>
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              placeholder="Correo electrónico"
+              required
+            />
+            <label class="completo formulario__aviso">
+              <input type="checkbox" name="acepto" required />
+              Acepto la política de privacidad.
+            </label>
+            <button class="boton completo" type="submit">Suscribirme</button>
+            <p class="completo formulario__mensaje" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= PIE DE PÁGINA ================= -->
+    <footer class="footer">
+      <div class="contenedor">
+        <div class="footer__columnas">
+          <div>
+            <p class="header__logo">Nova Lux Ordo</p>
+            <p>Frase corta que resuma la organización.</p>
+          </div>
+          <div>
+            <h2>Organización</h2>
+            <ul>
+              <li><a href="#">Quiénes somos</a></li>
+              <li><a href="#">Colaboraciones</a></li>
+              <li><a href="#">Contacto</a></li>
+              <li><a href="#">Preguntas frecuentes</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Explorar</h2>
+            <ul>
+              <li><a href="#destacados">Destacados</a></li>
+              <li><a href="#publicaciones">Publicaciones</a></li>
+              <li><a href="#">Eventos</a></li>
+              <li><a href="#membresia">Membresía</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Redes</h2>
+            <ul>
+              <li><a href="#">Instagram</a></li>
+              <li><a href="#">YouTube</a></li>
+              <li><a href="#">Spotify</a></li>
+              <li><a href="#">TikTok</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__legal">
+          <p>© <span data-anio>2026</span> Nova Lux Ordo. Todos los derechos reservados.</p>
+          <ul>
+            <li><a href="#">Política de privacidad</a></li>
+            <li><a href="#">Política de cookies</a></li>
+            <li><a href="#">Aviso legal</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= BUSCADOR ================= -->
+    <div
+      class="buscador"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Buscar en el sitio"
+      data-abierto="false"
+    >
+      <div class="buscador__caja">
+        <h2 class="titulo"><em>¿Qué estás</em> buscando?</h2>
+        <form action="#" role="search">
+          <label class="solo-lectores" for="q">Buscar</label>
+          <input type="search" id="q" name="q" placeholder="Escribe aquí…" />
+          <button class="boton" type="submit">Buscar</button>
+        </form>
+        <p>
+          <button class="boton boton--contorno" type="button" data-cerrar-buscador>Cerrar</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- ================= AVISO DE COOKIES ================= -->
+    <div class="cookies" data-visible="false">
+      <div class="contenedor">
+        <p>
+          Este sitio usa cookies para mejorar tu experiencia. Puedes leer más en nuestra
+          <a href="#">política de cookies</a>.
+        </p>
+        <div class="cookies__botones">
+          <button class="boton boton--contorno" type="button" data-cookies="rechazar">
+            Rechazar
+          </button>
+          <button class="boton" type="button" data-cookies="aceptar">Aceptar</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
