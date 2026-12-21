@@ -1,0 +1,734 @@
+/* ==========================================================================
+   NOVA LUX ORDO · Plantilla base
+   --------------------------------------------------------------------------
+   Para cambiar la identidad visual, edita solo las variables de :root.
+   Todo el sitio toma sus colores, tipografías y espaciados de aquí.
+   ========================================================================== */
+
+:root {
+  /* --- Colores de marca (cámbialos por los de NOVA LUX ORDO) --- */
+  --color-fondo: #ffffff; /* fondo general */
+  --color-texto: #141414; /* texto principal */
+  --color-suave: #ece7da; /* barra superior y franja del boletín */
+  --color-oscuro: #141414; /* franjas oscuras */
+  --color-texto-oscuro: #ffffff; /* texto sobre franjas oscuras */
+  --color-acento: #b5654a; /* botones principales y etiquetas */
+  --color-acento-texto: #ffffff; /* texto sobre el acento */
+  --color-destacado-1: #a6a9d6; /* titulares sobre fondo oscuro */
+  --color-destacado-2: #c9d97c; /* titulares sobre fondo oscuro (alterno) */
+  --color-borde: #dcd7c9;
+
+  /* --- Tipografías --- */
+  --fuente-texto: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fuente-titulos: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  /* --- Medidas --- */
+  --ancho-max: 1200px;
+  --radio: 14px;
+  --espacio: clamp(3rem, 6vw, 6rem); /* alto de cada sección */
+  --alto-header: 72px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+/* Titular con una parte en serif cursiva, como en la referencia */
+.titulo em {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.contenedor {
+  width: min(100% - 2.5rem, var(--ancho-max));
+  margin-inline: auto;
+}
+
+.seccion {
+  padding-block: var(--espacio);
+}
+
+.seccion--oscura {
+  background: var(--color-oscuro);
+  color: var(--color-texto-oscuro);
+}
+
+.seccion--suave {
+  background: var(--color-suave);
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.saltar-contenido {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--color-oscuro);
+  color: var(--color-texto-oscuro);
+}
+
+.saltar-contenido:focus {
+  top: 1rem;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--color-acento);
+  color: var(--color-acento-texto);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.boton:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.boton--contorno {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+
+/* ---------- Encabezado ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-suave);
+}
+
+.header__barra {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--alto-header);
+}
+
+.header__logo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.header__logo img {
+  height: 40px;
+  width: auto;
+}
+
+.header__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.icono-boton {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.icono-boton:hover {
+  background: rgb(0 0 0 / 0.06);
+}
+
+.icono-boton svg {
+  width: 22px;
+  height: 22px;
+}
+
+.hamburguesa {
+  justify-self: start;
+}
+
+/* ---------- Menú desplegable (pantalla completa) ---------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-fondo);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+
+.menu[data-abierto="true"] {
+  transform: none;
+}
+
+.menu__barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--alto-header);
+}
+
+.menu__columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem 3rem;
+  padding-block: 2rem 4rem;
+}
+
+.menu__columnas h2 {
+  font-size: 1.5rem;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+}
+
+.menu__columnas ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu__columnas li + li {
+  margin-top: 0.4rem;
+}
+
+.menu__columnas a {
+  text-decoration: none;
+}
+
+.menu__columnas a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Buscador ---------- */
+.buscador {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: none;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgb(0 0 0 / 0.75);
+}
+
+.buscador[data-abierto="true"] {
+  display: grid;
+}
+
+.buscador__caja {
+  width: min(100%, 640px);
+  padding: 2rem;
+  border-radius: var(--radio);
+  background: var(--color-fondo);
+}
+
+.buscador__caja form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.buscador__caja input {
+  flex: 1;
+}
+
+/* ---------- Portada (hero) ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(320px, 55vw, 560px);
+  padding-block: 3rem;
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0) 30%, rgb(0 0 0 / 0.55)),
+    var(--hero-imagen, linear-gradient(135deg, #3b3a5a, #8a6f5a));
+  background-size: cover;
+  background-position: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  max-width: 14ch;
+}
+
+.hero p {
+  max-width: 46ch;
+  font-size: 1.1rem;
+}
+
+/* ---------- Bloque: texto a un lado + carrusel ---------- */
+.destacados {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 3fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* ---------- Carrusel horizontal ---------- */
+.carrusel {
+  position: relative;
+  min-width: 0;
+}
+
+.carrusel__pista {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, calc((100% - 3rem) / 3));
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 0.25rem;
+}
+
+.carrusel__pista::-webkit-scrollbar {
+  display: none;
+}
+
+.carrusel__pista > * {
+  scroll-snap-align: start;
+}
+
+.carrusel--4 .carrusel__pista {
+  grid-auto-columns: minmax(220px, calc((100% - 4.5rem) / 4));
+}
+
+.carrusel__flechas {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.carrusel__flechas button {
+  border: 1px solid var(--color-borde);
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.tarjeta__imagen {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radio);
+  overflow: hidden;
+  background: var(--color-suave);
+}
+
+.tarjeta__imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.tarjeta:hover .tarjeta__imagen img {
+  transform: scale(1.04);
+}
+
+.tarjeta__etiqueta {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--color-acento);
+  color: var(--color-acento-texto);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tarjeta__tipo {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.tarjeta__titulo {
+  margin: 0;
+  font-weight: 600;
+}
+
+.tarjeta__precio {
+  margin: 0;
+}
+
+.tarjeta--articulo .tarjeta__imagen {
+  aspect-ratio: 16 / 10;
+}
+
+/* ---------- Dos columnas (herramientas / servicios) ---------- */
+.dos-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+}
+
+.dos-columnas > div {
+  padding-right: 1rem;
+}
+
+.dos-columnas > div + div {
+  padding-left: 3rem;
+  border-left: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.seccion--oscura .titulo {
+  color: var(--color-destacado-1);
+}
+
+.seccion--oscura .dos-columnas > div + div .titulo,
+.seccion--oscura.alterna .titulo {
+  color: var(--color-destacado-2);
+}
+
+/* ---------- Llamado a la acción centrado ---------- */
+.cta {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cta p {
+  margin-inline: auto;
+  max-width: 56ch;
+  margin-bottom: 2rem;
+}
+
+/* ---------- Beneficios (imagen + lista) ---------- */
+.beneficios {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.beneficios__imagen {
+  aspect-ratio: 1;
+  border-radius: var(--radio);
+  overflow: hidden;
+  background: var(--color-suave);
+}
+
+.beneficios__imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lista-check {
+  list-style: none;
+  margin: 1rem 0 2rem;
+  padding: 0;
+}
+
+.lista-check li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.lista-check li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--color-acento);
+}
+
+/* ---------- Encabezado de sección con enlace ---------- */
+.seccion__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.seccion__cabecera h2 {
+  margin: 0;
+  max-width: 18ch;
+}
+
+/* ---------- Boletín ---------- */
+.boletin {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.formulario .completo {
+  grid-column: 1 / -1;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"] {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+}
+
+.formulario__aviso {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.formulario__mensaje {
+  font-weight: 600;
+}
+
+/* ---------- Pie de página ---------- */
+.footer {
+  padding-block: 4rem 2rem;
+  background: var(--color-oscuro);
+  color: var(--color-texto-oscuro);
+}
+
+.footer__columnas {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.footer h2 {
+  font-size: 0.8rem;
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer li + li {
+  margin-top: 0.35rem;
+}
+
+.footer a {
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.footer__legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.footer__legal li + li {
+  margin-top: 0;
+}
+
+/* ---------- Aviso de cookies ---------- */
+.cookies {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: none;
+  padding: 1rem 0;
+  background: var(--color-oscuro);
+  color: var(--color-texto-oscuro);
+  font-size: 0.85rem;
+}
+
+.cookies[data-visible="true"] {
+  display: block;
+}
+
+.cookies .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cookies p {
+  margin: 0;
+  max-width: 70ch;
+}
+
+.cookies__botones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cookies .boton {
+  padding: 0.55rem 1.2rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 900px) {
+  .destacados,
+  .beneficios,
+  .boletin {
+    grid-template-columns: 1fr;
+  }
+
+  .dos-columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .dos-columnas > div + div {
+    padding-left: 0;
+    padding-top: 3rem;
+    border-left: 0;
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+  }
+
+  .footer__columnas {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .carrusel__pista,
+  .carrusel--4 .carrusel__pista {
+    grid-auto-columns: minmax(200px, 45%);
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --alto-header: 60px;
+  }
+
+  .header__logo {
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+  }
+
+  .header__acciones .opcional {
+    display: none;
+  }
+
+  .carrusel__pista,
+  .carrusel--4 .carrusel__pista {
+    grid-auto-columns: 75%;
+  }
+
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__columnas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
